@@ -34,7 +34,7 @@ export default function CollegeDetail() {
 
   const fetchCollege = async () => {
     try {
-      const res = await fetch(`http://localhost:3001/api/colleges/${id}`);
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/colleges/${id}`);
       if (!res.ok) throw new Error("Failed to fetch");
       const data = await res.json();
       setCollege(data);
